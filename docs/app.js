@@ -10,17 +10,6 @@ const day = (offset) => dateKey(new Date(Date.now() - offset * 86400000));
 const formatDate = (date) => date?.split('-').reverse().join('.') || '—';
 const sum = (rows, key = 'amount') => rows.reduce((total, row) => total + row[key], 0);
 const sources = { voice: 'Голосовое', file: 'Файл', text: 'Текст', manual: 'Вручную' };
-const seeds = [
-  { type:'money', date:day(0), party:'Маяк', direction:'in', amount:'62500', vat:'10416.67', category:'Оплата товара' },
-  { type:'money', date:day(0), party:'Север', direction:'out', amount:'23700', vat:'3950', category:'Закупка' },
-  { type:'money', date:day(1), party:'Вектор', direction:'in', amount:'128000', vat:'21333.33', category:'Оплата товара' },
-  { type:'money', date:day(3), party:'Север', direction:'out', amount:'44700', vat:'7450', category:'Логистика' },
-  { type:'shipment', date:day(0), party:'Маяк', product:'Кабель ВВГ', quantity:'500', unit:'м', price:'125' },
-  { type:'shipment', date:day(1), party:'Вектор', product:'Светильник LED', quantity:'40', unit:'шт.', price:'3200' },
-  { type:'debt', date:day(2), party:'Вектор', direction:'receivable', amount:'74000' },
-  { type:'debt', date:day(4), party:'Север', direction:'payable', amount:'37000' },
-  { type:'money', date:day(0), party:'Маяк', direction:'in', amount:'15000', category:'Аванс' }
-].map((row, i) => ({ ...normalize(row), id: 'demo-' + i, status: i === 8 ? 'pending' : 'posted', source: i === 8 ? 'voice' : i === 0 ? 'text' : i === 4 ? 'file' : 'manual' }));
 let records = [];
 let editing = null;
 const section = () => Object.hasOwn(sectionTitles, location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
@@ -34,7 +23,7 @@ async function api(path, body) {
 }
 function saveLocal() { localStorage.setItem(storageKey, JSON.stringify(records)); }
 async function load() {
-  records = staticMode ? JSON.parse(localStorage.getItem(storageKey) || 'null') ?? seeds : await api('records');
+  records = staticMode ? (JSON.parse(localStorage.getItem(storageKey) || '[]')).filter((row) => !row.id.startsWith('demo-')) : await api('records');
   render();
 }
 function notice(message) { $('#notice').textContent = message; $('#notice').hidden = !message; }
@@ -79,7 +68,7 @@ function render() {
   const shipments = recent.filter((row) => row.type === 'shipment');
   const inbox = records.filter((r) => r.source !== 'manual').sort((a,b) => b.date.localeCompare(a.date));
   $('#heading').textContent = sectionTitles[route];
-  $('#subtitle').textContent = staticMode ? 'Демонстрационные данные · изменения сохраняются в этом браузере' : 'Журнал операций и ежедневная сводка';
+  $('#subtitle').textContent = staticMode ? 'Демонстрационная версия · изменения сохраняются в этом браузере' : 'Журнал операций и ежедневная сводка';
   $('#mode').textContent = staticMode ? 'Демонстрационная версия' : 'Рабочая панель';
   $('#period').parentElement.hidden = route === 'inbox' || route === 'debts';
   $('#add').hidden = route === 'inbox';

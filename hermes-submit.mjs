@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -5,7 +6,7 @@ import { join } from 'node:path';
 try {
   const credentialPath = join(homedir(), '.config/business-ledger/token');
   const token = (await readFile(credentialPath, 'utf8')).trim();
-  const payload = JSON.parse(await readFile('/dev/stdin', 'utf8'));
+  const payload = JSON.parse(readFileSync(0, 'utf8'));
   const response = await fetch('http://127.0.0.1:8787/api/ingest', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },

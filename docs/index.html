@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Бизнес-учёт</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body>
+<aside class="sidebar"><a class="brand" href="#overview"><span class="logo">▥</span> Бизнес-учёт</a><nav aria-label="Разделы"><a href="#overview">Обзор</a><a href="#money">Деньги</a><a href="#shipments">Отгрузки</a><a href="#debts">Долги</a><a href="#inbox">Входящие</a></nav><small id="mode"></small></aside>
+<main><header><div><h1 id="heading">Сводка бизнеса</h1><p id="subtitle"></p></div><div class="actions"><label>Период <select id="period"><option value="1">Сегодня</option><option value="7">7 дней</option><option value="30" selected>30 дней</option><option value="all">Всё время</option></select></label><button id="add" class="primary">Добавить запись</button></div></header>
+<p id="notice" role="status" hidden></p><div id="content"></div></main>
+<dialog id="editor"><form id="record-form"><div class="dialog-top"><h2 id="editor-title">Новая запись</h2><button type="button" id="close" aria-label="Закрыть">×</button></div>
+<label>Тип записи<select name="type"><option value="money">Приход или расход</option><option value="shipment">Отгрузка</option><option value="debt">Долг</option></select></label>
+<div id="fields" class="fields"></div><p id="form-error" role="alert"></p><button class="primary" type="submit">Сохранить</button></form></dialog>
+</body></html>
